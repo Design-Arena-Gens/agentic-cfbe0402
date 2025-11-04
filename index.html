@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Living Canvas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="cursor-trail"></div>
+    <header class="site-header">
+      <div class="logo">Living Canvas</div>
+      <nav class="nav-links">
+        <button class="nav-link" data-target="section-explore">Explore</button>
+        <button class="nav-link" data-target="section-play">Play</button>
+        <button class="nav-link" data-target="section-ideas">Ideas</button>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">☾</button>
+    </header>
+
+    <main>
+      <section class="hero" id="section-explore">
+        <div class="hero-content">
+          <h1>Craft interactive visuals in moments.</h1>
+          <p>
+            Drag, morph, and play with ambient shapes. Generate palettes, mix motion, and export inspiration snapshots without leaving the browser.
+          </p>
+          <div class="hero-actions">
+            <button class="pill-button" id="playground-launch">Open Playground</button>
+            <button class="pill-button ghost" id="palette-refresh">New Palette</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <canvas id="hero-canvas" width="600" height="600" aria-hidden="true"></canvas>
+        </div>
+      </section>
+
+      <section class="panel-grid" id="section-play">
+        <article class="panel" data-variant="morph">
+          <h2>Morphing Shapes</h2>
+          <p>Pull the control points to sculpt a living blob.</p>
+          <div class="morph-pad" id="morph-pad">
+            <svg viewBox="0 0 320 320" id="morph-svg"></svg>
+          </div>
+        </article>
+        <article class="panel" data-variant="palette">
+          <h2>Palette Explorer</h2>
+          <p>Click a swatch to lock it. Shuffle to reimagine the mood.</p>
+          <div class="palette" id="palette"></div>
+          <div class="panel-actions">
+            <button class="pill-button" id="shuffle-palette">Shuffle</button>
+            <button class="pill-button ghost" id="copy-palette">Copy Hex Codes</button>
+          </div>
+        </article>
+        <article class="panel" data-variant="tones">
+          <h2>Audio Tones</h2>
+          <p>Tap pads to trigger synth notes powered by the Web Audio API.</p>
+          <div class="tone-grid" id="tone-grid"></div>
+        </article>
+      </section>
+
+      <section class="idea-board" id="section-ideas">
+        <header>
+          <h2>Idea Board</h2>
+          <p>Mix and match prompts to spark your next interactive concept.</p>
+        </header>
+        <div class="idea-controls">
+          <button class="pill-button" data-channel="vibes">Refresh Vibes</button>
+          <button class="pill-button" data-channel="motion">Refresh Motion</button>
+          <button class="pill-button" data-channel="interaction">Refresh Interaction</button>
+          <button class="pill-button ghost" id="randomize-all">Surprise Me</button>
+        </div>
+        <div class="idea-columns">
+          <div class="idea-column" data-channel="vibes"></div>
+          <div class="idea-column" data-channel="motion"></div>
+          <div class="idea-column" data-channel="interaction"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Built for tactile web explorations.</span>
+      <button class="pill-button ghost" id="export-state">Export Snapshot</button>
+    </footer>
+
+    <div id="toaster" role="status" aria-live="polite"></div>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
